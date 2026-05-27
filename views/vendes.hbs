@@ -1,0 +1,21 @@
+<div class="container">
+    <h1>Llistat de Vendes</h1>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Data</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each vendes}}
+            <tr>
+                <td>{{this.id}}</td>
+                <td>{{this.sale_date}}</td>
+                <td>{{this.total}} €</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

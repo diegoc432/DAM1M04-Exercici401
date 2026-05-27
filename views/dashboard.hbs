@@ -1,0 +1,70 @@
+<h2>Panell de Control (Dashboard)</h2>
+
+<div class="pestanyes">
+    <button onclick="canviarPestanya('kpi')">KPI</button>
+    <button onclick="canviarPestanya('llistats')">Llistats</button>
+</div>
+
+<div id="seccio-kpi" class="pestanya-contingut">
+    <button onclick="toggleTauler()">Toggle Tauler (Compacte/Complet)</button>
+    <div id="bloc-kpis" class="kpi-grid">
+        <div class="card">
+            <h3>Vendes d'avui</h3>
+            <p>{{kpi.vendesAvui}} €</p>
+        </div>
+        <div class="card complet">
+            <h3>Vendes del mes</h3>
+            <p>{{kpi.vendesMes}} €</p>
+        </div>
+        <div class="card complet">
+            <h3>Comandes d'avui</h3>
+            <p>{{kpi.comandesAvui}}</p>
+        </div>
+        <div class="card">
+            <h3>Productes Stock Baix</h3>
+            <p>{{kpi.stockBaix}}</p>
+        </div>
+    </div>
+</div>
+
+<div id="seccio-llistats" class="pestanya-contingut">
+    <button onclick="toggleColors()">Toggle Colors Estoc</button>
+    
+    <h3>Últimes 5 vendes</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Client</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each ultimesVendes}}
+            <tr class="fila-producte">
+                <td>{{this.sale_date}}</td>
+                <td>{{this.customer_id}}</td>
+                <td>{{this.total}} €</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <h3>Top 5 Productes Més Venuts</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Producte</th>
+                <th>Unitats Venudes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each topProductes}}
+            <tr class="fila-producte">
+                <td>{{this.name}}</td>
+                <td>{{this.total_venut}}</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>

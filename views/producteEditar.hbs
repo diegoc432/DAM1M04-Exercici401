@@ -1,0 +1,46 @@
+<h2>Editar Producte</h2>
+
+<form action="/Update" method="POST" id="form-producte">
+    <input type="hidden" name="taula" value="productes">
+    <input type="hidden" name="id" value="{{producte.id}}">
+
+    <div>
+        <label>Nom:</label>
+        <input type="text" name="name" id="name" value="{{producte.name}}">
+        <span class="error-msg" id="err-name"></span>
+    </div>
+
+    <div>
+        <label>Categoria:</label>
+        <input type="text" name="category" id="category" value="{{producte.category}}">
+        <span class="error-msg" id="err-category"></span>
+    </div>
+
+    <div>
+        <label>Preu:</label>
+        <input type="text" name="price" id="price" value="{{producte.price}}">
+        <span class="error-msg" id="err-price"></span>
+    </div>
+
+    <div>
+        <label>Estoc:</label>
+        <input type="text" name="stock" id="stock" value="{{producte.stock}}">
+        <span class="error-msg" id="err-stock"></span>
+    </div>
+
+    <div>
+        <label>Actiu:</label>
+        <select name="active">
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+        </select>
+    </div>
+
+    <button type="submit">Modificar</button>
+</form>
+
+<form action="/Delete" method="POST">
+    <input type="hidden" name="taula" value="productes">
+    <input type="hidden" name="id" value="{{producte.id}}">
+    <button type="submit" style="background-color: red; color: white;">Esborrar Producte</button>
+</form>
