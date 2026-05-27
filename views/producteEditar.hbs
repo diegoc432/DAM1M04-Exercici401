@@ -1,6 +1,6 @@
 <h2>Editar Producte</h2>
 
-<form action="/Update" method="POST" id="form-producte">
+<form action="/update" method="POST" id="form-producte">
     <input type="hidden" name="taula" value="productes">
     <input type="hidden" name="id" value="{{producte.id}}">
 
@@ -31,15 +31,15 @@
     <div>
         <label>Actiu:</label>
         <select name="active">
-            <option value="si">Sí</option>
-            <option value="no">No</option>
+            <option value="1" {{#if producte.active}}selected{{/if}}>Sí</option>
+            <option value="0" {{#unless producte.active}}selected{{/unless}}>No</option>
         </select>
     </div>
 
     <button type="submit">Modificar</button>
 </form>
 
-<form action="/Delete" method="POST">
+<form action="/delete" method="POST">
     <input type="hidden" name="taula" value="productes">
     <input type="hidden" name="id" value="{{producte.id}}">
     <button type="submit" style="background-color: red; color: white;">Esborrar Producte</button>

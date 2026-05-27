@@ -1,14 +1,9 @@
 <div class="container">
     <h1>Llistat de Clients</h1>
-    
     <table class="table">
         <thead>
             <tr>
-                <th>ID</th>
-                <th>Nom</th>
-                <th>Email</th>
-                <th>Telèfon</th>
-                <th>Accions</th>
+                <th>ID</th><th>Nom</th><th>Email</th><th>Telèfon</th><th>Accions</th>
             </tr>
         </thead>
         <tbody>
@@ -21,7 +16,7 @@
                 <td>
                     <form action="/clients/delete" method="POST" style="display:inline;">
                         <input type="hidden" name="id" value="{{this.id}}">
-                        <button type="submit" class="btn-danger">Esborrar</button>
+                        <button type="submit" style="background-color: red; color: white;">Esborrar</button>
                     </form>
                 </td>
             </tr>
