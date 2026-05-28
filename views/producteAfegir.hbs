@@ -1,26 +1,36 @@
-<h2>Afegir Producte</h2>
-<form id="formProducte" action="/create" method="POST">
-    <input type="hidden" name="taula" value="productes">
+<div class="container" style="max-width: 600px; margin: 0 auto;">
+    <h2>Afegir Nou Producte</h2>
     
-    <div>
-        <input type="text" name="name" id="name" placeholder="Nom">
-        <span id="error-name" style="color: red; display: none;">El nom és obligatori (mínim 3 caràcters)</span>
-    </div>
+    <form id="formProducte" action="/create" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="hidden" name="taula" value="productes">
+        
+        <div>
+            <label for="name">Nom del producte:</label><br>
+            <input type="text" name="name" id="name" placeholder="Ex: Ordinador" style="width: 100%; padding: 8px;">
+            <span id="error-name" style="color: red; display: none;">El nom és obligatori (mínim 3 caràcters)</span>
+        </div>
 
-    <div>
-        <input type="text" name="category" id="category" placeholder="Categoria">
-        <span id="error-category" style="color: red; display: none;">La categoria és obligatòria</span>
-    </div>
+        <div>
+            <label for="category">Categoria:</label><br>
+            <input type="text" name="category" id="category" placeholder="Ex: Electrònica" style="width: 100%; padding: 8px;">
+            <span id="error-category" style="color: red; display: none;">La categoria és obligatòria</span>
+        </div>
 
-    <div>
-        <input type="number" name="price" id="price" step="0.01" placeholder="Preu">
-        <span id="error-price" style="color: red; display: none;">El preu ha de ser > 0</span>
-    </div>
+        <div>
+            <label for="price">Preu (€):</label><br>
+            <input type="number" name="price" id="price" step="0.01" placeholder="0.00" style="width: 100%; padding: 8px;">
+            <span id="error-price" style="color: red; display: none;">El preu ha de ser > 0</span>
+        </div>
 
-    <div>
-        <input type="number" name="stock" id="stock" placeholder="Stock">
-        <span id="error-stock" style="color: red; display: none;">L'stock ha de ser un enter >= 0</span>
-    </div>
+        <div>
+            <label for="stock">Stock inicial:</label><br>
+            <input type="number" name="stock" id="stock" placeholder="0" style="width: 100%; padding: 8px;">
+            <span id="error-stock" style="color: red; display: none;">L'stock ha de ser un enter >= 0</span>
+        </div>
 
-    <button type="submit">Guardar</button>
-</form>
+        <div style="margin-top: 10px;">
+            <button type="submit" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; cursor: pointer;">Guardar Producte</button>
+            <a href="/productes" style="margin-left: 15px; color: #666; text-decoration: none;">Cancel·lar</a>
+        </div>
+    </form>
+</div>

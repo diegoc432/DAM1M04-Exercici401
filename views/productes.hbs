@@ -1,23 +1,48 @@
-<h2>Llistat de Productes</h2>
-<table>
-    <thead>
-        <tr>
-            <th>Nom</th>
-            <th>Categoria</th>
-            <th>Preu</th>
-            <th>Stock</th>
-            <th>Accions</th>
-        </tr>
-    </thead>
-    <tbody>
-        {{#each productes}}
-        <tr>
-            <td>{{name}}</td>
-            <td>{{category}}</td>
-            <td>{{price}}</td>
-            <td>{{stock}}</td>
-            <td><a href="/producteEditar?id={{id}}">Editar</a></td>
-        </tr>
-        {{/each}}
-    </tbody>
-</table>
+<div class="container">
+    <h2>Llistat de Productes</h2>
+
+    <div class="controls" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <form action="/productes" method="GET">
+            <input type="text" name="cerca" placeholder="Cerca per nom o cat..." value="{{cerca}}">
+            <button type="submit">Cercar</button>
+            <a href="/productes" style="margin-left: 10px;">Netejar</a>
+        </form>
+        
+        <a href="/producteAfegir" style="background-color: #28a745; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">+ Afegir Nou Producte</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th><th>Categoria</th><th>Preu</th><th>Stock</th><th>Accions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each productes}}
+            <tr>
+                <td>{{name}}</td>
+                <td>{{category}}</td>
+                <td>{{price}} €</td>
+                <td>{{stock}}</td>
+                <td><a href="/producteEditar?id={{id}}">Editar</a></td>
+            </tr>
+            {{else}}
+            <tr>
+                <td colspan="5" style="text-align:center;">No s'han trobat productes.</td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <div class="pagination" style="margin-top: 20px; text-align: center; display: flex; gap: 15px; justify-content: center;">
+        
+        {{#if paginaAnterior}}
+            <a href="/productes?pagina={{paginaAnterior}}&cerca={{cerca}}">« Anterior</a>
+        {{/if}}
+        
+        <span>Pàgina {{paginaActual}}</span>
+        
+        {{#if hiHaMes}}
+            <a href="/productes?pagina={{paginaSeguent}}&cerca={{cerca}}">Següent »</a>
+        {{/if}}
+    </div>
